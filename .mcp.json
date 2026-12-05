@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"paddle-docs": {
+			"url": "https://paddlehq.mcp.kapa.ai",
+			"type": "http"
+		}
+	}
+}
