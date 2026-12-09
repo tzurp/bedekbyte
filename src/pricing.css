@@ -178,6 +178,72 @@
   color: #fff;
 }
 
+.checkout-email {
+  width: min(100%, 680px);
+  margin: 32px auto 24px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.checkout-email h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+
+.checkout-email > p:not(.checkout-email-status) {
+  margin: 6px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.checkout-email-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.checkout-email-fields label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.checkout-email-fields input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.checkout-email-fields input:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.checkout-email-status {
+  min-height: 20px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.checkout-email-status[data-state="error"] {
+  color: #a52c25;
+}
+
+.checkout-email-status[data-state="success"] {
+  color: #4a7620;
+}
+
 .pricing-status {
   min-height: 24px;
   margin: 0 0 22px;
@@ -441,6 +507,10 @@
 
   .pricing-main {
     padding-block: 62px 76px;
+  }
+
+  .checkout-email-fields {
+    grid-template-columns: 1fr;
   }
 
   .pricing-footer {

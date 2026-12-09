@@ -46,6 +46,24 @@
       </div>
     </fieldset>
 
+    <section class="checkout-email" aria-labelledby="checkout-email-title">
+      <h2 id="checkout-email-title">Email for your purchase and subscription</h2>
+      <p><b>Important:</b> You'll use this email to receive receipts and manage your subscription through Paddle. Please double-check it before purchasing.</p>
+      <div class="checkout-email-fields">
+        <div>
+          <label for="checkout-email">Email address</label>
+          <input id="checkout-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="checkout-email-confirmation">Confirm email</label>
+          <input id="checkout-email-confirmation" name="email-confirmation" type="email" autocomplete="off" required>
+        </div>
+      </div>
+      <p id="checkout-email-status" class="checkout-email-status" role="status" aria-live="polite">
+        Enter and confirm your email before checkout.
+      </p>
+    </section>
+
     <p id="pricing-status" class="pricing-status" role="status" aria-live="polite">Loading localized prices…</p>
     <section id="pricing-cards" class="pricing-grid" aria-label="Subscription plans"></section>
     <section class="one-time-section" aria-labelledby="one-time-title">
@@ -63,7 +81,7 @@
       <a href="/privacy/">Privacy</a>
       <a href="/refund/">Refunds</a>
     </nav>
-    <a href="mailto:bedekbyte@outlook.com?subject=Bedekbyte%20plans">Questions? Contact us</a>
+    <a href="mailto:support@bedekbyte.com?subject=Bedekbyte%20plans">Questions? Contact us</a>
   </footer>
 
   <script type="module" src="../src/store.js"></script>

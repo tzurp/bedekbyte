@@ -19,9 +19,13 @@ const statusElement = document.querySelector("#pricing-status");
 const cardsElement = document.querySelector("#pricing-cards");
 const lifetimeCardElement = document.querySelector("#lifetime-card");
 const billingButtons = [...document.querySelectorAll("[data-billing]")];
+const emailInput = document.querySelector("#checkout-email");
+const emailConfirmationInput = document.querySelector("#checkout-email-confirmation");
+const emailStatusElement = document.querySelector("#checkout-email-status");
 let paddle;
 let billingPeriod = "month";
 let localizedTotals = new Map();
+let pricingLoaded = false;
 
 function formatError(error) {
   if (error instanceof Error) {
@@ -53,6 +57,40 @@ function formatError(error) {
 function setStatus(message, state = "info") {
   statusElement.textContent = message;
   statusElement.dataset.state = state;
+}
+
+function getConfirmedEmail() {
+  const email = emailInput.value.trim();
+  const confirmation = emailConfirmationInput.value.trim();
+
+  if (!email || !confirmation) {
+    emailStatusElement.textContent = "Enter and confirm your email before checkout.";
+    emailStatusElement.dataset.state = "info";
+    return null;
+  }
+
+  if (!emailInput.validity.valid || !emailConfirmationInput.validity.valid) {
+    emailStatusElement.textContent = "Enter a valid email address in both fields.";
+    emailStatusElement.dataset.state = "error";
+    return null;
+  }
+
+  if (email.toLowerCase() !== confirmation.toLowerCase()) {
+    emailStatusElement.textContent = "The email addresses do not match.";
+    emailStatusElement.dataset.state = "error";
+    return null;
+  }
+
+  emailStatusElement.textContent = "Email addresses match.";
+  emailStatusElement.dataset.state = "success";
+  return email;
+}
+
+function updateCheckoutAvailability() {
+  const canCheckout = pricingLoaded && getConfirmedEmail() !== null;
+  for (const button of document.querySelectorAll("[data-subscribe], [data-lifetime-checkout]")) {
+    button.disabled = !canCheckout;
+  }
 }
 
 function createTierCard(tier) {
@@ -175,12 +213,20 @@ function openCheckout(priceId) {
     return;
   }
 
+  const email = getConfirmedEmail();
+  if (!email) {
+    emailInput.focus();
+    return;
+  }
+
   try {
     paddle.Checkout.open({
       items: [{ priceId, quantity: 1 }],
+      customer: { email },
       settings: {
         displayMode: "overlay",
         variant: "one-page",
+        allowLogout: false,
         successUrl: new URL("/welcome/", window.location.origin).href,
       },
     });
@@ -255,10 +301,8 @@ async function loadPricing() {
     }
 
     updatePrices();
-    for (const button of cardsElement.querySelectorAll("[data-subscribe]")) {
-      button.disabled = false;
-    }
-    lifetimeCardElement.querySelector("[data-lifetime-checkout]").disabled = false;
+    pricingLoaded = true;
+    updateCheckoutAvailability();
     setStatus("Prices are localized automatically for your location.");
   } catch (error) {
     console.error("Paddle pricing could not be loaded.", error);
@@ -269,6 +313,9 @@ async function loadPricing() {
 for (const button of billingButtons) {
   button.addEventListener("click", () => updateBillingPeriod(button.dataset.billing));
 }
+
+emailInput.addEventListener("input", updateCheckoutAvailability);
+emailConfirmationInput.addEventListener("input", updateCheckoutAvailability);
 
 const copyrightYear = document.querySelector("#copyright-year");
 copyrightYear.textContent = String(new Date().getFullYear());
