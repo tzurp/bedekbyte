@@ -5,14 +5,15 @@ const environment = import.meta.env.VITE_PADDLE_ENVIRONMENT;
 const token = import.meta.env.VITE_PADDLE_CLIENT_TOKEN;
 const transactionStorageKey = "bedekbyte-paddle-transaction-id";
 
-if (environment !== "sandbox") {
-  throw new Error("VITE_PADDLE_ENVIRONMENT must be set to sandbox.");
+if (!["sandbox", "production"].includes(environment)) {
+  throw new Error("VITE_PADDLE_ENVIRONMENT must be set to sandbox or production.");
 }
 if (!token) {
   throw new Error("VITE_PADDLE_CLIENT_TOKEN is required to load the pricing page.");
 }
-if (!token.startsWith("test_")) {
-  throw new Error("The pricing page requires a Paddle Sandbox token beginning with test_.");
+const expectedTokenPrefix = environment === "sandbox" ? "test_" : "live_";
+if (!token.startsWith(expectedTokenPrefix)) {
+  throw new Error(`The pricing page requires a Paddle ${environment} token beginning with ${expectedTokenPrefix}.`);
 }
 
 const statusElement = document.querySelector("#pricing-status");

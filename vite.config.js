@@ -11,18 +11,17 @@ export default defineConfig(({ mode }) => {
     base: "/",
     plugins: [
       {
-        name: "require-paddle-sandbox-configuration",
+        name: "require-paddle-configuration",
         configResolved() {
-          if (env.VITE_PADDLE_ENVIRONMENT !== "sandbox") {
-            throw new Error(
-              "VITE_PADDLE_ENVIRONMENT must be set to sandbox; live mode is not enabled for this site.",
-            );
+          if (!["sandbox", "production"].includes(env.VITE_PADDLE_ENVIRONMENT)) {
+            throw new Error("VITE_PADDLE_ENVIRONMENT must be set to sandbox or production.");
           }
           if (!env.VITE_PADDLE_CLIENT_TOKEN) {
-            throw new Error("VITE_PADDLE_CLIENT_TOKEN must contain a Paddle Sandbox client-side token.");
+            throw new Error("VITE_PADDLE_CLIENT_TOKEN must contain a Paddle client-side token.");
           }
-          if (!env.VITE_PADDLE_CLIENT_TOKEN.startsWith("test_")) {
-            throw new Error("VITE_PADDLE_CLIENT_TOKEN must be a Sandbox token beginning with test_.");
+          const expectedPrefix = env.VITE_PADDLE_ENVIRONMENT === "sandbox" ? "test_" : "live_";
+          if (!env.VITE_PADDLE_CLIENT_TOKEN.startsWith(expectedPrefix)) {
+            throw new Error(`VITE_PADDLE_CLIENT_TOKEN must begin with ${expectedPrefix} for ${env.VITE_PADDLE_ENVIRONMENT}.`);
           }
         },
       },
