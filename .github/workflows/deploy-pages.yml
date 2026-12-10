@@ -32,7 +32,7 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          VITE_PADDLE_ENVIRONMENT: ${{ vars.VITE_PADDLE_ENVIRONMENT }}
+          VITE_PADDLE_ENVIRONMENT: production
           VITE_PADDLE_CLIENT_TOKEN: ${{ vars.VITE_PADDLE_CLIENT_TOKEN }}
       - name: Preserve site metadata files
         run: cp CNAME robots.txt sitemap.xml dist/
