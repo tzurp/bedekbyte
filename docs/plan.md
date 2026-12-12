@@ -67,7 +67,7 @@ Emphasize that performance support spans Playwright, WebdriverIO, and Python/pyt
 - Treat it as a separate complimentary gift, not as one of the regular API, performance, or cleanup tools. Give it a distinct visual treatment after the product catalog so the core developer-tool lineup remains clear.
 6. **Contact**
    - Include a clear invitation to discuss a project, product, or collaboration.
-   - Provide a direct email link to `bedekbyte@outlook.com`. GitHub Pages does not provide a server for handling form submissions; do not imply that a form works unless a service/backend is selected.
+   - Provide a direct email link to `support@bedekbyte.com`. GitHub Pages does not provide a server for handling form submissions; do not imply that a form works unless a service/backend is selected.
 7. **Footer**
    - Repeat the brand, include a copyright notice, and provide any confirmed social, repository, or contact links.
 
@@ -98,7 +98,7 @@ Optimize the single-page site so Google, Bing, and AI-assisted search experience
 - First inspect the existing page and assets, then implement the site in the repository's existing static-site setup. Prefer plain HTML, CSS, and only the JavaScript needed for navigation behavior unless the repository's actual requirements call for more.
 - Keep asset references relative to the repository so the page works both at the GitHub Pages project-site path and at the future custom domain; avoid assuming the site is hosted at the URL root.
 - The repository's `CNAME` configures `www.bedekbyte.com` for GitHub Pages; keep the apex domain's DNS and HTTPS redirect configuration consistent with that canonical host.
-- Use the confirmed GitHub repository URLs for product calls to action and `bedekbyte@outlook.com` for contact. Avoid shipping dead or misleading calls to action.
+- Use the confirmed GitHub repository URLs for product calls to action and `support@bedekbyte.com` for contact. Avoid shipping dead or misleading calls to action.
 - Update the repository's README with local preview and GitHub Pages publishing instructions if the implementation introduces steps beyond opening the static page.
 
 ## Delivery steps

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="description"
+    content="Choose a Bedekbyte subscription or one-time lifetime plan. Paddle automatically localizes pricing for your location.">
+  <link rel="canonical" href="https://www.bedekbyte.com/store/">
+  <link rel="icon" type="image/png" href="../assets/icon_colon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../src/pricing.css">
+  <title>Plans and Pricing | Bedekbyte</title>
+</head>
+
+<body class="pricing-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="pricing-header">
+    <a class="brand" href="/" aria-label="Bedekbyte home">
+      <img src="../assets/full_colon_transparent_cropped.png" alt="Bedekbyte" width="300" height="78">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/store/" aria-current="page">Pricing</a>
+    </nav>
+  </header>
+
+  <main id="main" class="pricing-main">
+    <section class="pricing-intro" aria-labelledby="pricing-title">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> openapi-skills PRO PLANS</p>
+      <h1 id="pricing-title">Choose the plan that fits.</h1>
+      <p>Advanced, universal OpenAPI toolkit with OpenAPI 2/3/3.1 support, mocking, schema diffing, HTML docs,
+        AI‑powered skills, and code‑first schema generation for production workflows.</p>
+    </section>
+    <figure class="product-banner">
+      <img src="../assets/openapi-skills-pro-stripe.jpg" alt="openapi-skills PRO — Anything API in One CLI" width="800" height="200">
+    </figure>
+    <p class="pricing-intro">
+      Learn more and view the full documentation: <a href="https://github.com/tzurp/openapi-skills-pro" target="_blank" rel="noreferrer">https://github.com/tzurp/openapi-skills-pro</a>
+    </p>
+    <fieldset class="billing-control">
+      <legend>Billing period</legend>
+      <div class="billing-options">
+        <button type="button" class="billing-option is-selected" data-billing="month"
+          aria-pressed="true">Monthly</button>
+        <button type="button" class="billing-option" data-billing="year" aria-pressed="false">Yearly</button>
+      </div>
+    </fieldset>
+
+    <section class="checkout-email" aria-labelledby="checkout-email-title">
+      <h2 id="checkout-email-title">Email for your purchase and subscription</h2>
+      <p><b>Important:</b> You'll use this email to receive receipts and manage your subscription through Paddle. Please double-check it before purchasing.</p>
+      <div class="checkout-email-fields">
+        <div>
+          <label for="checkout-email">Email address</label>
+          <input id="checkout-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="checkout-email-confirmation">Confirm email</label>
+          <input id="checkout-email-confirmation" name="email-confirmation" type="email" autocomplete="off" required>
+        </div>
+      </div>
+      <p id="checkout-email-status" class="checkout-email-status" role="status" aria-live="polite">
+        Enter and confirm your email before checkout.
+      </p>
+    </section>
+
+    <p id="pricing-status" class="pricing-status" role="status" aria-live="polite">Loading localized prices…</p>
+    <section id="pricing-cards" class="pricing-grid" aria-label="Subscription plans"></section>
+    <section class="one-time-section" aria-labelledby="one-time-title">
+      <h2 id="one-time-title">Prefer a one-time purchase?</h2>
+      <p>Get lifetime personal access without a recurring subscription.</p>
+      <div id="lifetime-card"></div>
+    </section>
+  </main>
+
+  <footer class="pricing-footer">
+    <a href="/">Bedekbyte</a>
+    <span>© <span id="copyright-year"></span> Bedekbyte</span>
+    <nav class="legal-footer-links" aria-label="Legal">
+      <a href="/terms/">Terms</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/refund/">Refunds</a>
+    </nav>
+    <a href="mailto:support@bedekbyte.com?subject=Bedekbyte%20plans">Questions? Contact us</a>
+  </footer>
+
+  <script type="module" src="../src/store.js"></script>
+</body>
+
+</html>

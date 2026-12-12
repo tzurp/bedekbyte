@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../assets/icon_colon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../src/pricing.css">
+  <title>Welcome | Bedekbyte</title>
+</head>
+<body class="pricing-page">
+  <header class="pricing-header">
+    <a class="brand" href="/" aria-label="Bedekbyte home">
+      <img src="../assets/full_colon_transparent_cropped.png" alt="Bedekbyte" width="300" height="78">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/store/">Pricing</a>
+    </nav>
+  </header>
+
+  <main class="welcome-main">
+    <section class="welcome-card" aria-labelledby="welcome-title">
+      <p class="eyebrow">WELCOME TO BEDEKBYTE</p>
+      <h1 id="welcome-title">Thanks for your purchase.</h1>
+      <p>Paddle will send your receipt and, if applicable, subscription details by email.</p>
+      <section id="transaction-panel" class="transaction-panel" aria-labelledby="transaction-title" hidden>
+        <p id="transaction-title" class="transaction-label">Your transaction ID</p>
+        <p><strong>Important:</strong> Keep this transaction ID safe. Team members will need it to activate openapi-skills Pro installations.</p>
+        <code id="transaction-id" class="transaction-id"></code>
+        <button id="copy-transaction-id" class="button button-primary transaction-copy-button" type="button">Copy transaction ID</button>
+        <p id="copy-status" class="transaction-status" role="status" aria-live="polite"></p>
+      </section>
+      <p id="transaction-unavailable" class="transaction-unavailable" role="status" aria-live="polite" hidden></p>
+      <a class="button button-primary" href="/">Back to Bedekbyte <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <script type="module" src="../src/welcome.js"></script>
+</body>
+</html>
