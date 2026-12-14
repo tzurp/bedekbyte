@@ -91,7 +91,20 @@ function updateCheckoutAvailability() {
   const canCheckout = pricingLoaded && getConfirmedEmail() !== null;
   for (const button of document.querySelectorAll("[data-subscribe], [data-lifetime-checkout]")) {
     button.disabled = !canCheckout;
+    const hint = document.getElementById(button.getAttribute("aria-describedby"));
+    if (hint) {
+      hint.hidden = canCheckout;
+    }
   }
+}
+
+function createCheckoutHint() {
+  const hint = document.createElement("p");
+  hint.className = "pricing-checkout-hint";
+  hint.setAttribute("role", "note");
+  hint.textContent = "Enter and verify your email above to continue.";
+  hint.hidden = false;
+  return hint;
 }
 
 function createTierCard(tier) {
@@ -130,7 +143,10 @@ function createTierCard(tier) {
   subscribeButton.textContent = "Subscribe";
   subscribeButton.addEventListener("click", () => openCheckout(tier.priceId[billingPeriod]));
 
-  card.append(title, description, price, cadence, featureList, subscribeButton);
+  const hint = createCheckoutHint();
+  hint.id = `checkout-hint-${tier.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  subscribeButton.setAttribute("aria-describedby", hint.id);
+  card.append(title, description, price, cadence, featureList, subscribeButton, hint);
   return card;
 }
 
@@ -175,7 +191,10 @@ function createLifetimeCard() {
   checkoutButton.textContent = "Get lifetime access";
   checkoutButton.addEventListener("click", () => openCheckout(lifetimeOffer.priceId));
 
-  card.append(title, description, price, cadence, featureList, checkoutButton);
+  const hint = createCheckoutHint();
+  hint.id = "checkout-hint-lifetime";
+  checkoutButton.setAttribute("aria-describedby", hint.id);
+  card.append(title, description, price, cadence, featureList, checkoutButton, hint);
   return card;
 }
 

@@ -385,6 +385,24 @@
   opacity: 0.55;
 }
 
+.pricing-checkout-hint {
+  margin: 8px 0 0;
+  color: #a52c25;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.pricing-checkout-hint::before {
+  content: "* ";
+  font-weight: 800;
+}
+
+.pricing-checkout-hint[hidden] {
+  display: none;
+}
+
 .pricing-footer {
   min-height: 76px;
   border-top: 1px solid var(--line);
