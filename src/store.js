@@ -179,6 +179,7 @@ function createLifetimeCard() {
   const featureList = document.createElement("ul");
   for (const feature of lifetimeOffer.features) {
     const item = document.createElement("li");
+    item.classList.toggle("feature-not-included", feature === "Future updates not included");
     item.textContent = feature;
     featureList.append(item);
   }

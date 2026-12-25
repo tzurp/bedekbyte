@@ -369,6 +369,11 @@
   font-weight: 800;
 }
 
+.pricing-card li.feature-not-included::before {
+  color: #a52c25;
+  content: "✗";
+}
+
 .pricing-subscribe {
   width: 100%;
   justify-content: center;
