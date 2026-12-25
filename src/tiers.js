@@ -10,7 +10,7 @@ export const tiers = [
   },
   {
     name: "Team Starter subscription",
-    description: "Essential tools for small teams using OpenAPI Skills.",
+    description: "Full Pro capabilities for small development teams.",
     features: ["10 installs", "Continuous updates", "Support"],
     priceId: {
       month: "pri_01m9gt3fm2h557pgzhh0kv1101",
@@ -31,6 +31,6 @@ export const tiers = [
 export const lifetimeOffer = {
   name: "Lifetime Personal",
   description: "A one-time purchase for lifetime personal access.",
-  features: ["Lifetime access", "2 installs", "No updates", "Limited support"],
+  features: ["Lifetime access", "2 installs", "Future updates not included", "Limited support"],
   priceId: "pri_01m9gtc7c20ngn9bere6h711w9",
 };
